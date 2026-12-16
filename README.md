@@ -18,6 +18,16 @@ py -3.13 -m venv .venv
 
 From another PowerShell window, run `curl.exe -i http://127.0.0.1:8000/health/`.
 
+## Image resolution
+
+Send a multipart POST to `/get/resolution` with the file in the `image` field. The path has no trailing slash. The response is HTTP 200 with the source image dimensions in pixels, for example `{"width":640,"height":480}`. A missing file or unreadable image returns HTTP 400 with an `error` field. Other HTTP methods return 405. The upload needs no CSRF cookie and is processed without permanent storage.
+
+With the development server running, send a local image from PowerShell:
+
+```powershell
+curl.exe -i -F "image=@C:\Images\sample.png" http://127.0.0.1:8000/get/resolution
+```
+
 ## Docker
 
 Run these commands with Docker Desktop using Linux containers.
