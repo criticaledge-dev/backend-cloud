@@ -28,6 +28,16 @@ With the development server running, send a local image from PowerShell:
 curl.exe -i -F "image=@C:\Images\sample.png" http://127.0.0.1:8000/get/resolution
 ```
 
+## Grayscale conversion
+
+Send a multipart POST to `/convert/grayscale` with the file in the `image` field. The route has no trailing slash. A successful response is HTTP 200 with `Content-Type: image/png` and an 8-bit grayscale PNG at the original pixel dimensions. A missing file or unreadable image returns HTTP 400 with a JSON `error` field. Other HTTP methods return 405. The server processes the image without permanent storage.
+
+Save the response PNG using PowerShell with the local server running.
+
+```powershell
+curl.exe --fail --show-error -F "image=@C:\Images\sample.png" --output grayscale.png http://127.0.0.1:8000/convert/grayscale
+```
+
 ## Docker
 
 Run these commands with Docker Desktop using Linux containers.
